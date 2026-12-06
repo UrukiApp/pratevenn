@@ -1,14 +1,14 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.11, <3.15"
 resolution-markers = [
     "python_full_version >= '3.12' and platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda'",
-    "python_full_version < '3.12' and platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda'",
     "(python_full_version >= '3.12' and platform_machine != 'x86_64' and extra != 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda') or (python_full_version >= '3.12' and sys_platform != 'linux' and extra != 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')",
-    "(python_full_version < '3.12' and platform_machine != 'x86_64' and extra != 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda') or (python_full_version < '3.12' and sys_platform != 'linux' and extra != 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')",
     "python_full_version >= '3.12' and extra == 'extra-9-pratevenn-cpu' and extra != 'extra-9-pratevenn-cuda'",
-    "python_full_version < '3.12' and extra == 'extra-9-pratevenn-cpu' and extra != 'extra-9-pratevenn-cuda'",
     "python_full_version >= '3.12' and extra != 'extra-9-pratevenn-cpu' and extra != 'extra-9-pratevenn-cuda'",
+    "python_full_version < '3.12' and platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda'",
+    "(python_full_version < '3.12' and platform_machine != 'x86_64' and extra != 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda') or (python_full_version < '3.12' and sys_platform != 'linux' and extra != 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')",
+    "python_full_version < '3.12' and extra == 'extra-9-pratevenn-cpu' and extra != 'extra-9-pratevenn-cuda'",
     "python_full_version < '3.12' and extra != 'extra-9-pratevenn-cpu' and extra != 'extra-9-pratevenn-cuda'",
 ]
 conflicts = [[
@@ -406,8 +406,8 @@ name = "ctranslate2"
 version = "4.8.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
-    { name = "numpy", version = "2.5.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "pyyaml" },
 ]
 wheels = [
@@ -491,11 +491,11 @@ wheels = [
 
 [[package]]
 name = "filelock"
-version = "4.2.6"
+version = "4.3.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/35/6c/730b340182f1fd74d4ef8d3f35431ce84f8f97b1a1f2afd145174b7bb047/filelock-4.2.6.tar.gz", hash = "sha256:ee7af8ede36dcaf12e1016d9f7c3a63ecd5497d46f85dab21b8c779b8f944e97", size = 661339, upload-time = "2026-10-31T15:10:16.889Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/6c/bf/a895b0b8e83d0a64d134f658e393e83998abfc22bbb8b58181ce55268706/filelock-4.3.0.tar.gz", hash = "sha256:143407310acf479e82d88068e3b9a6486f45fb410c0ed8729fe7359eaabeb6f1", size = 742199, upload-time = "2026-11-22T02:15:03.187Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b7/8d/3f849fcb79359259737bc2d8ddcaee6149ffb773239a260c9ff20179736f/filelock-4.2.6-py3-none-any.whl", hash = "sha256:fd7d4fca497bf3e3d0945a13261f8e684f2aef12ce7cf76aef26e13bf7388b88", size = 164378, upload-time = "2026-10-31T15:10:15.322Z" },
+    { url = "https://files.pythonhosted.org/packages/68/66/870b527908a06c7ec0e91239bd2c4d0bb22921efd4f915428b4e47d461a6/filelock-4.3.0-py3-none-any.whl", hash = "sha256:f933f39f7e01249a4a49b9abab30edc6d4b874624c3de5dd0b0d137aa8adb979", size = 244553, upload-time = "2026-11-22T02:15:01.667Z" },
 ]
 
 [[package]]
@@ -662,7 +662,7 @@ dependencies = [
     { name = "click" },
     { name = "filelock" },
     { name = "fsspec" },
-    { name = "hf-xet", marker = "platform_machine == 'AMD64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64' or (extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
+    { name = "hf-xet", marker = "platform_machine == 'AMD64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'" },
     { name = "httpx" },
     { name = "packaging" },
     { name = "pyyaml" },
@@ -804,17 +804,17 @@ version = "0.3.36"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "(python_full_version >= '3.12' and platform_machine != 'x86_64' and extra != 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda') or (python_full_version >= '3.12' and sys_platform != 'linux' and extra != 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')",
-    "(python_full_version < '3.12' and platform_machine != 'x86_64' and extra != 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda') or (python_full_version < '3.12' and sys_platform != 'linux' and extra != 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')",
     "python_full_version >= '3.12' and extra == 'extra-9-pratevenn-cpu' and extra != 'extra-9-pratevenn-cuda'",
-    "python_full_version < '3.12' and extra == 'extra-9-pratevenn-cpu' and extra != 'extra-9-pratevenn-cuda'",
     "python_full_version >= '3.12' and extra != 'extra-9-pratevenn-cpu' and extra != 'extra-9-pratevenn-cuda'",
+    "(python_full_version < '3.12' and platform_machine != 'x86_64' and extra != 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda') or (python_full_version < '3.12' and sys_platform != 'linux' and extra != 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')",
+    "python_full_version < '3.12' and extra == 'extra-9-pratevenn-cpu' and extra != 'extra-9-pratevenn-cuda'",
     "python_full_version < '3.12' and extra != 'extra-9-pratevenn-cpu' and extra != 'extra-9-pratevenn-cuda'",
 ]
 dependencies = [
     { name = "diskcache", marker = "platform_machine != 'x86_64' or sys_platform != 'linux' or extra == 'extra-9-pratevenn-cpu' or extra != 'extra-9-pratevenn-cuda'" },
     { name = "jinja2", marker = "platform_machine != 'x86_64' or sys_platform != 'linux' or extra == 'extra-9-pratevenn-cpu' or extra != 'extra-9-pratevenn-cuda'" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and platform_machine != 'x86_64') or (python_full_version < '3.12' and sys_platform != 'linux') or (python_full_version < '3.12' and extra == 'extra-9-pratevenn-cpu') or (python_full_version < '3.12' and extra != 'extra-9-pratevenn-cuda') or (extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
-    { name = "numpy", version = "2.5.4", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and platform_machine != 'x86_64') or (python_full_version >= '3.12' and sys_platform != 'linux') or (python_full_version >= '3.12' and extra == 'extra-9-pratevenn-cpu') or (python_full_version >= '3.12' and extra != 'extra-9-pratevenn-cuda') or (python_full_version < '3.12' and extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda') or (sys_platform != 'linux' and extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and platform_machine != 'x86_64') or (python_full_version < '3.12' and sys_platform != 'linux') or (python_full_version < '3.12' and extra != 'extra-9-pratevenn-cuda') or (extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
+    { name = "numpy", version = "2.5.4", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and platform_machine != 'x86_64') or (python_full_version >= '3.12' and sys_platform != 'linux') or (python_full_version >= '3.12' and extra != 'extra-9-pratevenn-cuda') or (extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
     { name = "typing-extensions", marker = "platform_machine != 'x86_64' or sys_platform != 'linux' or extra == 'extra-9-pratevenn-cpu' or extra != 'extra-9-pratevenn-cuda'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/ec/e9/e7de2b0463ea3ffbf0ede6cb21b58c1258a8f6521aae45ca773a59fe7cf3/llama_cpp_python-0.3.36.tar.gz", hash = "sha256:832db0699007f1be95a7e41ef12e88926b02ba836461e36a36372db2760c1a2e", size = 76589250, upload-time = "2026-10-01T05:48:01.345Z" }
@@ -828,11 +828,11 @@ resolution-markers = [
     "python_full_version < '3.12' and platform_machine == 'x86_64' and sys_platform == 'linux'",
 ]
 dependencies = [
-    { name = "diskcache", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-pratevenn-cuda') or (platform_machine != 'x86_64' and extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda') or (sys_platform != 'linux' and extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
-    { name = "jinja2", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-pratevenn-cuda') or (platform_machine != 'x86_64' and extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda') or (sys_platform != 'linux' and extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-pratevenn-cuda') or (python_full_version >= '3.12' and extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda') or (platform_machine != 'x86_64' and extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda') or (sys_platform != 'linux' and extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
-    { name = "numpy", version = "2.5.4", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-pratevenn-cuda') or (python_full_version < '3.12' and extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda') or (platform_machine != 'x86_64' and extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda') or (sys_platform != 'linux' and extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
-    { name = "typing-extensions", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-pratevenn-cuda') or (platform_machine != 'x86_64' and extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda') or (sys_platform != 'linux' and extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
+    { name = "diskcache", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-pratevenn-cuda') or (extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
+    { name = "jinja2", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-pratevenn-cuda') or (extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-pratevenn-cuda') or (extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
+    { name = "numpy", version = "2.5.4", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-pratevenn-cuda') or (extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
+    { name = "typing-extensions", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-pratevenn-cuda') or (extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
 ]
 sdist = { hash = "sha256:832db0699007f1be95a7e41ef12e88926b02ba836461e36a36372db2760c1a2e" }
 
@@ -984,7 +984,7 @@ version = "1.6.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
-    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
     { name = "ghp-import" },
     { name = "jinja2" },
     { name = "markdown" },
@@ -1098,7 +1098,7 @@ version = "2.4.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ast-serialize" },
-    { name = "librt", marker = "platform_python_implementation != 'PyPy' or (extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
+    { name = "librt", marker = "platform_python_implementation != 'PyPy'" },
     { name = "mypy-extensions" },
     { name = "pathspec" },
     { name = "typing-extensions" },
@@ -1325,8 +1325,8 @@ version = "1.31.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "flatbuffers" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
-    { name = "numpy", version = "2.5.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "packaging" },
     { name = "protobuf" },
 ]
@@ -1437,8 +1437,8 @@ version = "1.64.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "greenlet" },
-    { name = "pyee", version = "13.0.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
-    { name = "pyee", version = "14.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
+    { name = "pyee", version = "13.0.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "pyee", version = "14.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/8d/c8/cc677856d89a0c077673b40ab915ed5597bf1347b205cabe70121c431ca9/playwright-1.64.1-py3-none-macosx_10_13_x86_64.whl", hash = "sha256:29453ff76e25c17d0b45658cacd6b92e9eec46e8db21e134fb3b7143df50f013", size = 44508971, upload-time = "2026-10-22T16:29:58.12Z" },
@@ -1470,7 +1470,7 @@ dependencies = [
     { name = "faster-whisper" },
     { name = "huggingface-hub" },
     { name = "llama-cpp-python", version = "0.3.36", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'x86_64' or sys_platform != 'linux' or extra == 'extra-9-pratevenn-cpu' or extra != 'extra-9-pratevenn-cuda'" },
-    { name = "llama-cpp-python", version = "0.3.36", source = { url = "https://files.pythonhosted.org/packages/ec/e9/e7de2b0463ea3ffbf0ede6cb21b58c1258a8f6521aae45ca773a59fe7cf3/llama_cpp_python-0.3.36.tar.gz" }, marker = "(platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-pratevenn-cuda') or (platform_machine != 'x86_64' and extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda') or (sys_platform != 'linux' and extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
+    { name = "llama-cpp-python", version = "0.3.36", source = { url = "https://files.pythonhosted.org/packages/ec/e9/e7de2b0463ea3ffbf0ede6cb21b58c1258a8f6521aae45ca773a59fe7cf3/llama_cpp_python-0.3.36.tar.gz" }, marker = "(platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-pratevenn-cuda') or (extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
     { name = "piper-tts" },
     { name = "uvicorn" },
     { name = "websockets" },
@@ -1482,7 +1482,7 @@ cpu = [
 ]
 cuda = [
     { name = "llama-cpp-python", version = "0.3.36", source = { registry = "https://pypi.org/simple" }, marker = "(platform_machine != 'x86_64' and extra == 'extra-9-pratevenn-cuda') or (sys_platform != 'linux' and extra == 'extra-9-pratevenn-cuda') or (extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
-    { name = "llama-cpp-python", version = "0.3.36", source = { url = "https://files.pythonhosted.org/packages/ec/e9/e7de2b0463ea3ffbf0ede6cb21b58c1258a8f6521aae45ca773a59fe7cf3/llama_cpp_python-0.3.36.tar.gz" }, marker = "(platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-pratevenn-cuda') or (platform_machine != 'x86_64' and extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda') or (sys_platform != 'linux' and extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
+    { name = "llama-cpp-python", version = "0.3.36", source = { url = "https://files.pythonhosted.org/packages/ec/e9/e7de2b0463ea3ffbf0ede6cb21b58c1258a8f6521aae45ca773a59fe7cf3/llama_cpp_python-0.3.36.tar.gz" }, marker = "(platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-pratevenn-cuda') or (extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
     { name = "nvidia-cublas-cu12", marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
     { name = "nvidia-cuda-runtime-cu12", marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
 ]
@@ -1691,7 +1691,7 @@ resolution-markers = [
     "python_full_version < '3.12' and extra != 'extra-9-pratevenn-cpu' and extra != 'extra-9-pratevenn-cuda'",
 ]
 dependencies = [
-    { name = "typing-extensions", marker = "python_full_version < '3.12' or (extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
+    { name = "typing-extensions" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/8b/04/e7c1fe4dc78a6fdbfd6c337b1c3732ff543b8a397683ab38378447baa331/pyee-13.0.1.tar.gz", hash = "sha256:0b931f7c14535667ed4c7e0d531716368715e860b988770fc7eb8578d1f67fc8", size = 31655, upload-time = "2026-02-14T21:12:28.044Z" }
 wheels = [
@@ -1709,7 +1709,7 @@ resolution-markers = [
     "python_full_version >= '3.12' and extra != 'extra-9-pratevenn-cpu' and extra != 'extra-9-pratevenn-cuda'",
 ]
 dependencies = [
-    { name = "typing-extensions", marker = "python_full_version >= '3.12' or (extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
+    { name = "typing-extensions" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/1d/f1/fdedc2c75c3e31a330659c85e5793bb18b3397981fbf0844c6dee5b18926/pyee-14.0.0.tar.gz", hash = "sha256:76dd0f4314ecd27f02dc73589dea7fd3853f9b6176d8ef9b122860657e3602de", size = 98760, upload-time = "2026-08-13T04:26:11.021Z" }
 wheels = [
@@ -1743,7 +1743,7 @@ name = "pytest"
 version = "9.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
     { name = "iniconfig" },
     { name = "packaging" },
     { name = "pluggy" },
@@ -1905,7 +1905,7 @@ version = "1.10.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anyio" },
-    { name = "typing-extensions", marker = "python_full_version < '3.13' or (extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
+    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/48/bb/3d8757f21e9a53d9035c9eb039a777047139a16bfdbedfc7a58241c3d914/starlette-1.10.0.tar.gz", hash = "sha256:b8399098d4c1e3522734f7235dc79b1fc967f96cf139c81e0fa30479e0685f9b", size = 2734356, upload-time = "2026-10-24T15:04:12.342Z" }
 wheels = [
@@ -1951,7 +1951,7 @@ name = "tqdm"
 version = "4.70.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-9-pratevenn-cpu' and extra == 'extra-9-pratevenn-cuda')" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/0d/ea/b2a5bd54b28a324dae8211928b2d730b6547500342c7e6c6dea08bd0a485/tqdm-4.70.1.tar.gz", hash = "sha256:cefd0eca11b2a37a3aee776544d4f4ae913f02688135b5556b8788dfa474afc4", size = 171846, upload-time = "2026-09-11T07:25:16.601Z" }
 wheels = [
